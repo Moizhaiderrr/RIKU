@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIKU – the red panda on Robinhood Chain</title>
+<meta name="description" content="RIKU is a red panda memecoin on Robinhood Chain. Live chart, contract address, and a bamboo-catching game.">
+<meta property="og:title" content="RIKU – the red panda on Robinhood Chain">
+<meta property="og:description" content="Live chart, contract address and a bamboo-catching game.">
+<meta property="og:image" content="images/riku-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/riku-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--moss:#1d2a1a;--moss2:#263622;--bark:#2e2217;--ember:#ec7a2b;--cream:#f7ead0;--bamboo:#a9c75e;--ink:#f3e6c9;--mute:#b9b595}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--moss);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bagel Fat One',Figtree,sans-serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bamboo);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
+.lead{max-width:56ch;color:var(--mute)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--cream);background:none;color:var(--cream);cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ember);border-color:var(--ember);color:#2a1503}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(29,42,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bagel Fat One';font-size:1.5rem}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--ember)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:600}
+.links a:hover{color:var(--bamboo)}
+#burger{display:none;background:none;border:0;color:var(--cream);font-size:1.8rem;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 64px);display:grid;align-items:end;padding:0;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(images/riku-cover.jpg) center/cover;animation:drift 22s ease-out both}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,42,26,.25) 0%,rgba(29,42,26,.55) 55%,var(--moss) 100%)}
+@keyframes drift{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+#fly{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-bottom:56px;padding-top:140px}
+.hero h1{font-size:clamp(4.5rem,18vw,11rem);color:var(--cream);text-shadow:0 6px 0 var(--bark);animation:rise .9s .1s both cubic-bezier(.2,.9,.3,1)}
+.hero p.sub{font-size:1.25rem;max-width:34ch;margin:8px 0 22px;animation:rise .9s .3s both cubic-bezier(.2,.9,.3,1)}
+.ca{display:flex;flex-wrap:wrap;gap:10px;align-items:center;animation:rise .9s .5s both cubic-bezier(.2,.9,.3,1)}
+.ca code{background:var(--bark);border:1px solid #ffffff22;padding:12px 16px;border-radius:12px;font-size:.92rem;word-break:break-all}
+.cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;animation:rise .9s .7s both cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+/* stats */
+.stats{background:var(--bark);padding:30px 0;border-block:1px solid #ffffff14}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+.stat b{display:block;font:400 1.9rem 'Bagel Fat One';color:var(--bamboo)}
+.stat span{color:var(--mute);font-size:.9rem}
+.up{color:#9be36a!important}.down{color:#ff8a6b!important}
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about .pic{border-radius:46% 54% 50% 50%/60% 55% 45% 40%;overflow:hidden;border:6px solid var(--ember);aspect-ratio:1;transform:rotate(-3deg);transition:transform .4s}
+.about .pic:hover{transform:rotate(2deg) scale(1.03)}
+.about .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.about p+p{margin-top:14px}
+/* chart */
+.chart{background:var(--moss2)}
+.frame{margin-top:26px;border-radius:18px;overflow:hidden;border:2px solid #ffffff22;background:#000}
+.frame iframe{width:100%;height:620px;border:0;display:block}
+/* game */
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:center}
+#gwrap{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ember);background:linear-gradient(#35482b,#1d2a1a);touch-action:none}
+#game{display:block;width:100%;height:auto;cursor:none}
+#ov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;background:rgba(20,28,17,.78)}
+#ov h3{font-size:2rem}
+.hud{display:flex;gap:22px;margin-top:14px;font-weight:800}
+/* buy */
+.buy{background:var(--moss2)}
+.steps{list-style:none;padding:0;margin-top:30px;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;padding:18px 20px;background:var(--moss);border-radius:16px;border-left:6px solid var(--ember)}
+.steps li:before{content:counter(s);font:400 2rem 'Bagel Fat One';color:var(--ember);line-height:1}
+.steps b{display:block;font-size:1.1rem}
+.steps span{color:var(--mute)}
+/* community */
+.comm .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.tl{min-height:300px;border-radius:18px;background:var(--bark);border:1px solid #ffffff22;padding:22px;display:grid;place-content:center;text-align:center;gap:14px}
+footer{padding:36px 0 60px;color:var(--mute);font-size:.85rem;border-top:1px solid #ffffff14}
+footer p{max-width:80ch;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--bamboo);color:#1d2a1a;padding:11px 20px;border-radius:999px;font-weight:800;transition:transform .3s;z-index:99}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+ #burger{display:block}
+ .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--moss);padding:18px;gap:16px;display:none;border-bottom:1px solid #ffffff22}
+ .links.open{display:flex}
+ .about .wrap,.game .wrap,.comm .wrap{grid-template-columns:1fr}
+ .frame iframe{height:520px}
+ section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#top"><img src="images/riku-logo.jpg" alt="RIKU logo">RIKU</a>
+ <button id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+ <div class="links" id="links">
+  <a href="#about">Meet Riku</a><a href="#chart">Chart</a><a href="#play">Play</a><a href="#buy">How to buy</a><a href="#community">Community</a>
+  <a class="btn main" style="padding:8px 18px" href="https://dexscreener.com/robinhood/0x5a3b55fef323ae20bd587b81c1e3033a3843aefd" target="_blank" rel="noopener">Buy RIKU</a>
+ </div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="bg"></div><canvas id="fly"></canvas>
+ <div class="wrap">
+  <h1>RIKU</h1>
+  <p class="sub">A red panda on Robinhood Chain, sitting in the last of the sun.</p>
+  <div class="ca"><code id="ca">0x3CaCDaa348b071eD1AEcED0c964f92803D1d1501</code><button class="btn" id="copy">Copy contract</button></div>
+  <div class="cta">
+   <a class="btn main" href="https://dexscreener.com/robinhood/0x5a3b55fef323ae20bd587b81c1e3033a3843aefd" target="_blank" rel="noopener">Buy on DexScreener</a>
+   <a class="btn" href="https://x.com/RikuPandaCoin" target="_blank" rel="noopener">Follow @RikuPandaCoin</a>
+   <a class="btn" href="#play">Play Bamboo Catch</a>
+  </div>
+ </div>
+</header>
+
+<div class="stats"><div class="wrap" id="stats">
+ <div class="stat"><b id="s-price">–</b><span>Price</span></div>
+ <div class="stat"><b id="s-chg">–</b><span>24h change</span></div>
+ <div class="stat"><b id="s-mc">–</b><span>Market cap</span></div>
+ <div class="stat"><b id="s-liq">–</b><span>Liquidity</span></div>
+ <div class="stat"><b id="s-vol">–</b><span>24h volume</span></div>
+</div></div>
+
+<section class="about" id="about"><div class="wrap">
+ <div class="pic rv"><img src="images/riku-logo.jpg" alt="Riku the red panda cub with a plush friend"></div>
+ <div class="rv">
+  <h2>Meet Riku</h2>
+  <p class="lead">Riku is a red panda cub with a plush twin, a striped towel and a warm patch of sun on an old mossy wall.</p>
+  <p class="lead">The coin trades on Robinhood Chain. The chart below is live, the contract is one tap away, and every number comes straight from the pool.</p>
+  <p style="margin-top:22px"><a class="btn main" href="#play">Feed Riku</a></p>
+ </div>
+</div></section>
+
+<section class="chart" id="chart"><div class="wrap">
+ <h2 class="rv">Live chart</h2>
+ <p class="lead rv">Real-time price and trades from the RIKU pool.</p>
+ <div class="frame rv"><iframe title="RIKU live chart on DexScreener" loading="lazy" src="https://dexscreener.com/robinhood/0x5a3b55fef323ae20bd587b81c1e3033a3843aefd?embed=1&theme=dark&trades=1&info=0"></iframe></div>
+</div></section>
+
+<section class="game" id="play"><div class="wrap">
+ <div id="gwrap">
+  <canvas id="game" width="360" height="480" aria-label="Bamboo Catch game"></canvas>
+  <div id="ov"><h3 id="ovt">Bamboo Catch</h3><p id="ovp">Move Riku with your mouse, finger or arrow keys. Catch bamboo and apples. Dodge the rocks.</p><div><button class="btn main" id="go">Start</button></div></div>
+ </div>
+ <div class="rv">
+  <h2>Feed Riku</h2>
+  <p class="lead">Bamboo is 1 point, an apple is 3. Three rocks and the snack run is over.</p>
+  <div class="hud"><span>Score: <b id="sc">0</b></span><span>Lives: <b id="lv">3</b></span><span>Best: <b id="hi">0</b></span></div>
+ </div>
+</div></section>
+
+<section class="buy" id="buy"><div class="wrap">
+ <h2 class="rv">How to buy</h2>
+ <p class="lead rv">RIKU lives on Robinhood Chain, so you need a wallet that supports it and a little ETH for the swap.</p>
+ <ol class="steps">
+  <li class="rv"><div><b>Set up a wallet</b><span>Robinhood Wallet or MetaMask both work. Add the Robinhood Chain network.</span></div></li>
+  <li class="rv"><div><b>Fund it with ETH</b><span>Bridge or send ETH to your wallet on Robinhood Chain.</span></div></li>
+  <li class="rv"><div><b>Open the RIKU pool</b><span>Use the Buy button above and follow the DEX link on DexScreener.</span></div></li>
+  <li class="rv"><div><b>Paste the contract and swap</b><span>Check the address matches the one above, set your slippage and confirm.</span></div></li>
+ </ol>
+</div></section>
+
+<section class="comm" id="community"><div class="wrap">
+ <div class="rv">
+  <h2>Community</h2>
+  <p class="lead">News, memes and Riku sightings land on X first.</p>
+  <p style="margin-top:22px"><a class="btn main" href="https://x.com/RikuPandaCoin" target="_blank" rel="noopener">Follow @RikuPandaCoin</a></p>
+ </div>
+ <div class="rv" id="tlbox">
+  <a class="twitter-timeline" data-theme="dark" data-height="420" data-chrome="noheader nofooter transparent" href="https://twitter.com/RikuPandaCoin">Posts by @RikuPandaCoin</a>
+  <div class="tl" id="fallback" hidden><img src="images/riku-logo.jpg" alt="" width="90" height="90" style="border-radius:50%;margin:auto"><b>@RikuPandaCoin</b><span>The timeline didn't load. Open X to see the latest posts.</span><a class="btn" href="https://x.com/RikuPandaCoin" target="_blank" rel="noopener">Open on X</a></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <b>RIKU</b>
+ <p>RIKU is a memecoin with no intrinsic value or expectation of financial return. This site is not financial advice and is not affiliated with Robinhood. Always verify the contract address before you trade, and only risk what you can afford to lose.</p>
+</div></footer>
+<div class="toast" id="toast" role="status">Contract copied</div>
+
+<script>
+const CA='0x3CaCDaa348b071eD1AEcED0c964f92803D1d1501',PAIR='0x5a3b55fef323ae20bd587b81c1e3033a3843aefd';
+const $=id=>document.getElementById(id);
+// menu
+const burger=$('burger'),links=$('links');
+burger.onclick=()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+// copy
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(CA)}catch(e){const r=document.createRange();r.selectNode($('ca'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+ const t=$('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// live stats
+const fmt=n=>n==null?'–':n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e3?'$'+(n/1e3).toFixed(1)+'K':'$'+n.toFixed(2);
+const price=p=>{p=+p;if(!p)return'–';return p<0.01?'$'+p.toPrecision(3):'$'+p.toFixed(4)};
+async function stats(){try{
+ const r=await fetch('https://api.dexscreener.com/latest/dex/pairs/robinhood/'+PAIR);const d=await r.json();const p=d.pairs&&d.pairs[0];if(!p)return;
+ $('s-price').textContent=price(p.priceUsd);
+ const c=p.priceChange&&p.priceChange.h24;$('s-chg').textContent=c==null?'–':(c>0?'+':'')+c+'%';$('s-chg').className=c>0?'up':c<0?'down':'';
+ $('s-mc').textContent=fmt(p.marketCap||p.fdv);$('s-liq').textContent=fmt(p.liquidity&&p.liquidity.usd);$('s-vol').textContent=fmt(p.volume&&p.volume.h24);
+}catch(e){}}
+stats();setInterval(stats,30000);
+// X timeline fallback
+const s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;document.body.appendChild(s);
+setTimeout(()=>{if(!document.querySelector('#tlbox iframe')){document.querySelector('.twitter-timeline').hidden=true;$('fallback').hidden=false}},5000);
+// fireflies
+(()=>{const c=$('fly'),x=c.getContext('2d');let W,H,P=[];
+ const size=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};size();addEventListener('resize',size);
+ for(let i=0;i<34;i++)P.push({x:Math.random()*1e3,y:Math.random()*1e3,r:Math.random()*2+1,s:Math.random()*.4+.15,o:Math.random()*6});
+ (function f(t){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.s;p.x+=Math.sin(t/1400+p.o)*.4;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+  const a=.45+.45*Math.sin(t/600+p.o);x.fillStyle='rgba(255,214,120,'+a+')';x.shadowColor='#ffcc66';x.shadowBlur=12;x.beginPath();x.arc(p.x%W,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();
+// game
+(()=>{const c=$('game'),x=c.getContext('2d'),W=360,H=480;
+ const logo=new Image();logo.src='images/riku-logo.jpg';
+ let st='idle',px=W/2,items=[],score=0,lives=3,t=0,best=0,keys={};
+ try{best=+localStorage.getItem('rikuBest')||0}catch(e){};$('hi').textContent=best;
+ const reset=()=>{items=[];score=0;lives=3;t=0;$('sc').textContent=0;$('lv').textContent=3};
+ const start=()=>{reset();st='play';$('ov').hidden=true};
+ $('go').onclick=start;
+ const move=e=>{const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);px=Math.max(30,Math.min(W-30,(cx-r.left)/r.width*W))};
+ c.addEventListener('mousemove',move);c.addEventListener('touchmove',e=>{move(e);e.preventDefault()},{passive:false});c.addEventListener('touchstart',move,{passive:true});
+ addEventListener('keydown',e=>{keys[e.key]=1;if(e.key.startsWith('Arrow')&&st==='play')e.preventDefault()});addEventListener('keyup',e=>keys[e.key]=0);
+ const end=()=>{st='over';if(score>best){best=score;$('hi').textContent=best;try{localStorage.setItem('rikuBest',best)}catch(e){}}
+  $('ovt').textContent='Snack time over';$('ovp').textContent='You caught '+score+' points worth of treats.';$('go').textContent='Play again';$('ov').hidden=false};
+ function loop(){requestAnimationFrame(loop);x.clearRect(0,0,W,H);
+  x.fillStyle='rgba(169,199,94,.08)';for(let i=0;i<5;i++)x.fillRect(i*80+20,0,10,H);
+  if(st==='play'){t++;if(keys.ArrowLeft||keys.a)px-=6;if(keys.ArrowRight||keys.d)px+=6;px=Math.max(30,Math.min(W-30,px));
+   if(t%Math.max(18,50-Math.floor(score/6))===0){const r=Math.random();items.push({x:20+Math.random()*(W-40),y:-20,k:r<.6?'b':r<.8?'a':'r',v:2+Math.random()*1.5+score/60})}
+   items.forEach(i=>i.y+=i.v);
+   items=items.filter(i=>{const hit=Math.abs(i.x-px)<34&&Math.abs(i.y-(H-60))<34;
+    if(hit){if(i.k==='r'){lives--;$('lv').textContent=lives;if(lives<=0)end()}else{score+=i.k==='a'?3:1;$('sc').textContent=score}return false}return i.y<H+30})}
+  items.forEach(i=>{if(i.k==='b'){x.fillStyle='#a9c75e';x.fillRect(i.x-5,i.y-18,10,36);x.fillStyle='#6f8f3a';x.fillRect(i.x-5,i.y-4,10,3)}
+   else if(i.k==='a'){x.fillStyle='#ec7a2b';x.beginPath();x.arc(i.x,i.y,13,0,7);x.fill();x.fillStyle='#6f8f3a';x.fillRect(i.x-1,i.y-18,3,7)}
+   else{x.fillStyle='#8a8678';x.beginPath();x.ellipse(i.x,i.y,15,12,0,0,7);x.fill()}});
+  x.save();x.beginPath();x.arc(px,H-60,30,0,7);x.clip();if(logo.complete&&logo.naturalWidth)x.drawImage(logo,px-30,H-90,60,60);else{x.fillStyle='#ec7a2b';x.fill()}x.restore();
+  x.strokeStyle='#ec7a2b';x.lineWidth=3;x.beginPath();x.arc(px,H-60,30,0,7);x.stroke()}
+ loop()})();
+</script>
+</body>
+</html>
